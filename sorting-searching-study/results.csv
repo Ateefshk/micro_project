@@ -1,0 +1,55 @@
+Study,Input Size,Data Type / Case,Algorithm,Runtime (seconds)
+Sorting,100,random,Bubble Sort,0.000211502
+Sorting,100,random,Insertion Sort,0.000105571
+Sorting,100,sorted,Bubble Sort,0.000003954
+Sorting,100,sorted,Insertion Sort,0.000005203
+Sorting,100,reverse,Bubble Sort,0.000236455
+Sorting,100,reverse,Insertion Sort,0.000201514
+Sorting,500,random,Bubble Sort,0.005986839
+Sorting,500,random,Insertion Sort,0.002675962
+Sorting,500,sorted,Bubble Sort,0.000014678
+Sorting,500,sorted,Insertion Sort,0.000024852
+Sorting,500,reverse,Bubble Sort,0.006526918
+Sorting,500,reverse,Insertion Sort,0.005357358
+Sorting,1000,random,Bubble Sort,0.024411104
+Sorting,1000,random,Insertion Sort,0.011742867
+Sorting,1000,sorted,Bubble Sort,0.000033432
+Sorting,1000,sorted,Insertion Sort,0.000052079
+Sorting,1000,reverse,Bubble Sort,0.030561328
+Sorting,1000,reverse,Insertion Sort,0.022620268
+Sorting,2000,random,Bubble Sort,0.104907972
+Sorting,2000,random,Insertion Sort,0.050013271
+Sorting,2000,sorted,Bubble Sort,0.000060644
+Sorting,2000,sorted,Insertion Sort,0.000110074
+Sorting,2000,reverse,Bubble Sort,0.128862723
+Sorting,2000,reverse,Insertion Sort,0.096280687
+Sorting,5000,random,Bubble Sort,0.668922823
+Sorting,5000,random,Insertion Sort,0.312067570
+Sorting,5000,sorted,Bubble Sort,0.000152740
+Sorting,5000,sorted,Insertion Sort,0.000289287
+Sorting,5000,reverse,Bubble Sort,0.828939465
+Sorting,5000,reverse,Insertion Sort,0.596789861
+Searching,1000,best (first item),Linear Search,0.000000137
+Searching,1000,best (first item),Binary Search,0.000000659
+Searching,1000,average (middle item),Linear Search,0.000009485
+Searching,1000,average (middle item),Binary Search,0.000000658
+Searching,1000,worst (not present),Linear Search,0.000017119
+Searching,1000,worst (not present),Binary Search,0.000000677
+Searching,10000,best (first item),Linear Search,0.000000211
+Searching,10000,best (first item),Binary Search,0.000000885
+Searching,10000,average (middle item),Linear Search,0.000088855
+Searching,10000,average (middle item),Binary Search,0.000000084
+Searching,10000,worst (not present),Linear Search,0.000180116
+Searching,10000,worst (not present),Binary Search,0.000000970
+Searching,100000,best (first item),Linear Search,0.000001144
+Searching,100000,best (first item),Binary Search,0.000001459
+Searching,100000,average (middle item),Linear Search,0.002736947
+Searching,100000,average (middle item),Binary Search,0.000001574
+Searching,100000,worst (not present),Linear Search,0.004890313
+Searching,100000,worst (not present),Binary Search,0.000001213
+Searching,1000000,best (first item),Linear Search,0.000001146
+Searching,1000000,best (first item),Binary Search,0.000001420
+Searching,1000000,average (middle item),Linear Search,0.021603045
+Searching,1000000,average (middle item),Binary Search,0.000001496
+Searching,1000000,worst (not present),Linear Search,0.046145078
+Searching,1000000,worst (not present),Binary Search,0.000001426

@@ -1,0 +1,109 @@
+Sorting and Searching Performance Study
+Running sorting tests (Bubble Sort on 5,000 items takes a few seconds)...
+Running searching tests...
+
+========================================================================
+SORTING RESULTS
+========================================================================
+     Size | Data / Case            | Algorithm       |      Runtime
+------------------------------------------------------------------------
+      100 | random                 | Bubble Sort     |    211.50 us
+      100 | random                 | Insertion Sort  |    105.57 us
+      100 | sorted                 | Bubble Sort     |      3.95 us
+      100 | sorted                 | Insertion Sort  |      5.20 us
+      100 | reverse                | Bubble Sort     |    236.45 us
+      100 | reverse                | Insertion Sort  |    201.51 us
+      500 | random                 | Bubble Sort     |     5.987 ms
+      500 | random                 | Insertion Sort  |     2.676 ms
+      500 | sorted                 | Bubble Sort     |     14.68 us
+      500 | sorted                 | Insertion Sort  |     24.85 us
+      500 | reverse                | Bubble Sort     |     6.527 ms
+      500 | reverse                | Insertion Sort  |     5.357 ms
+    1,000 | random                 | Bubble Sort     |    24.411 ms
+    1,000 | random                 | Insertion Sort  |    11.743 ms
+    1,000 | sorted                 | Bubble Sort     |     33.43 us
+    1,000 | sorted                 | Insertion Sort  |     52.08 us
+    1,000 | reverse                | Bubble Sort     |    30.561 ms
+    1,000 | reverse                | Insertion Sort  |    22.620 ms
+    2,000 | random                 | Bubble Sort     |   104.908 ms
+    2,000 | random                 | Insertion Sort  |    50.013 ms
+    2,000 | sorted                 | Bubble Sort     |     60.64 us
+    2,000 | sorted                 | Insertion Sort  |    110.07 us
+    2,000 | reverse                | Bubble Sort     |   128.863 ms
+    2,000 | reverse                | Insertion Sort  |    96.281 ms
+    5,000 | random                 | Bubble Sort     |   668.923 ms
+    5,000 | random                 | Insertion Sort  |   312.068 ms
+    5,000 | sorted                 | Bubble Sort     |    152.74 us
+    5,000 | sorted                 | Insertion Sort  |    289.29 us
+    5,000 | reverse                | Bubble Sort     |   828.939 ms
+    5,000 | reverse                | Insertion Sort  |   596.790 ms
+
+========================================================================
+SEARCHING RESULTS
+========================================================================
+     Size | Data / Case            | Algorithm       |      Runtime
+------------------------------------------------------------------------
+    1,000 | best (first item)      | Linear Search   |      0.14 us
+    1,000 | best (first item)      | Binary Search   |      0.66 us
+    1,000 | average (middle item)  | Linear Search   |      9.49 us
+    1,000 | average (middle item)  | Binary Search   |      0.66 us
+    1,000 | worst (not present)    | Linear Search   |     17.12 us
+    1,000 | worst (not present)    | Binary Search   |      0.68 us
+   10,000 | best (first item)      | Linear Search   |      0.21 us
+   10,000 | best (first item)      | Binary Search   |      0.88 us
+   10,000 | average (middle item)  | Linear Search   |     88.85 us
+   10,000 | average (middle item)  | Binary Search   |      0.08 us
+   10,000 | worst (not present)    | Linear Search   |    180.12 us
+   10,000 | worst (not present)    | Binary Search   |      0.97 us
+  100,000 | best (first item)      | Linear Search   |      1.14 us
+  100,000 | best (first item)      | Binary Search   |      1.46 us
+  100,000 | average (middle item)  | Linear Search   |     2.737 ms
+  100,000 | average (middle item)  | Binary Search   |      1.57 us
+  100,000 | worst (not present)    | Linear Search   |     4.890 ms
+  100,000 | worst (not present)    | Binary Search   |      1.21 us
+1,000,000 | best (first item)      | Linear Search   |      1.15 us
+1,000,000 | best (first item)      | Binary Search   |      1.42 us
+1,000,000 | average (middle item)  | Linear Search   |    21.603 ms
+1,000,000 | average (middle item)  | Binary Search   |      1.50 us
+1,000,000 | worst (not present)    | Linear Search   |    46.145 ms
+1,000,000 | worst (not present)    | Binary Search   |      1.43 us
+
+========================================================================
+TEXT GRAPHS
+========================================================================
+
+Sorting (size=2,000, random)
+  Bubble Sort     ######################################## 104.908 ms
+  Insertion Sort  ################### 50.013 ms
+
+Sorting (size=2,000, sorted)
+  Bubble Sort     ###################### 60.64 us
+  Insertion Sort  ######################################## 110.07 us
+
+Sorting (size=2,000, reverse)
+  Bubble Sort     ######################################## 128.863 ms
+  Insertion Sort  ############################# 96.281 ms
+
+Searching (size=1,000,000, best (first item))
+  Linear Search   ################################ 1.15 us
+  Binary Search   ######################################## 1.42 us
+
+Searching (size=1,000,000, worst (not present))
+  Linear Search   ######################################## 46.145 ms
+  Binary Search   # 1.43 us
+
+========================================================================
+SUMMARY - which algorithm was faster?
+========================================================================
+Sorting, random   data : Insertion Sort won (total 376.605 ms vs 804.440 ms, 2.1x faster)
+Sorting, sorted   data : Bubble Sort won (total 265.45 us vs 481.50 us, 1.8x faster)
+Sorting, reverse  data : Insertion Sort won (total 721.250 ms vs 995.127 ms, 1.4x faster)
+Searching, worst case   : Binary Search won (4.29 us vs 51.233 ms total)
+
+Big-O reminder:
+  Bubble Sort    : best O(n), average O(n^2), worst O(n^2)  (with early stop)
+  Insertion Sort : best O(n), average O(n^2), worst O(n^2)
+  Linear Search  : best O(1), average O(n),   worst O(n)
+  Binary Search  : best O(1), average O(log n), worst O(log n)
+
+Results saved to results.csv
