@@ -1,0 +1,113 @@
+erDiagram
+    cities ||--o{ areas : "has"
+    areas ||--o{ customer_addresses : "located in"
+    areas ||--o{ restaurants : "located in"
+    customers ||--o{ customer_addresses : "saves"
+    cuisines ||--o{ restaurants : "serves"
+    restaurants ||--o{ menu_items : "offers"
+    customer_addresses ||--o{ orders : "delivered to"
+    restaurants ||--o{ orders : "receives"
+    delivery_partners |o--o{ orders : "delivers"
+    orders ||--|{ order_items : "contains"
+    menu_items ||--o{ order_items : "ordered as"
+    orders ||--|{ order_status_history : "tracked by"
+    order_statuses ||--o{ order_status_history : "describes"
+    orders ||--|| payments : "paid by"
+    orders ||--o| reviews : "rated in"
+
+    cities {
+        int city_id PK
+        text city_name
+        text state
+    }
+    areas {
+        int area_id PK
+        text area_name
+        text pincode
+        int city_id FK
+    }
+    customers {
+        int customer_id PK
+        text full_name
+        text phone
+        text email
+        text signup_date
+    }
+    customer_addresses {
+        int address_id PK
+        int customer_id FK
+        int area_id FK
+        text street_address
+        text label
+        int is_default
+    }
+    cuisines {
+        int cuisine_id PK
+        text cuisine_name
+    }
+    restaurants {
+        int restaurant_id PK
+        text restaurant_name
+        int area_id FK
+        int cuisine_id FK
+        text opens_at
+        text closes_at
+        int is_active
+    }
+    menu_items {
+        int item_id PK
+        int restaurant_id FK
+        text item_name
+        text category
+        real price
+        int is_veg
+        int is_available
+    }
+    delivery_partners {
+        int partner_id PK
+        text partner_name
+        text phone
+        text vehicle_type
+        text joined_date
+        int is_active
+    }
+    order_statuses {
+        int status_id PK
+        text status_name
+        int step_no
+    }
+    orders {
+        int order_id PK
+        int address_id FK
+        int restaurant_id FK
+        int partner_id FK
+        text ordered_at
+        real delivery_fee
+        real discount
+    }
+    order_items {
+        int order_id PK, FK
+        int item_id PK, FK
+        int quantity
+        real unit_price
+    }
+    order_status_history {
+        int history_id PK
+        int order_id FK
+        int status_id FK
+        text changed_at
+    }
+    payments {
+        int payment_id PK
+        int order_id FK
+        text method
+        text payment_status
+        text paid_at
+    }
+    reviews {
+        int review_id PK
+        int order_id FK
+        int rating
+        text review_text
+        text reviewed_at
+    }

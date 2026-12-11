@@ -1,0 +1,281 @@
+Q1. Overall business summary (aggregate functions, views)
+total_orders | delivered | cancelled | revenue  | avg_order_value
+-------------+-----------+-----------+----------+----------------
+725          | 688       | 37        | 405390.0 | 589.23         
+
+Q2. Orders per hour of the day with share of total (window function over aggregate)
+hour_of_day | orders | pct_of_orders
+------------+--------+--------------
+10          | 14     | 1.9          
+11          | 38     | 5.2          
+12          | 83     | 11.4         
+13          | 77     | 10.6         
+14          | 47     | 6.5          
+15          | 30     | 4.1          
+16          | 30     | 4.1          
+17          | 39     | 5.4          
+18          | 48     | 6.6          
+19          | 72     | 9.9          
+20          | 117    | 16.1         
+21          | 86     | 11.9         
+22          | 36     | 5.0          
+23          | 8      | 1.1          
+
+Q3. Top 5 peak hours (CTE + RANK)
+hour_of_day | orders | peak_rank
+------------+--------+----------
+20          | 117    | 1        
+21          | 86     | 2        
+12          | 83     | 3        
+13          | 77     | 4        
+19          | 72     | 5        
+
+Q4. Busiest day of the week (CASE + RANK)
+day_name  | orders | busy_rank
+----------+--------+----------
+Sunday    | 144    | 1        
+Friday    | 122    | 2        
+Saturday  | 117    | 3        
+Wednesday | 90     | 4        
+Monday    | 88     | 5        
+Thursday  | 83     | 6        
+Tuesday   | 81     | 7        
+
+Q5. Top 10 restaurants by revenue from delivered orders (4-table join + RANK)
+restaurant_name     | cuisine_name | delivered_orders | revenue | revenue_rank
+--------------------+--------------+------------------+---------+-------------
+Hyderabad Handi     | Biryani      | 57               | 42340.0 | 1           
+Dum Biryani House   | Biryani      | 58               | 39405.0 | 2           
+Slice Society       | Pizza        | 38               | 38070.0 | 3           
+Spice Route Kitchen | North Indian | 47               | 32975.0 | 4           
+Burger Barn         | Burgers      | 46               | 26380.0 | 5           
+Tandoor Tales       | North Indian | 39               | 25875.0 | 6           
+Wok This Way        | Chinese      | 46               | 25805.0 | 7           
+Crust and Co        | Pizza        | 29               | 25180.0 | 8           
+Noodle Nest         | Chinese      | 30               | 20660.0 | 9           
+Fit Fork            | Healthy      | 28               | 16565.0 | 10          
+
+Q6. Best restaurant in each cuisine by order count (ROW_NUMBER with PARTITION BY)
+cuisine_name | restaurant_name     | orders
+-------------+---------------------+-------
+Biryani      | Dum Biryani House   | 63    
+Chinese      | Wok This Way        | 49    
+North Indian | Spice Route Kitchen | 49    
+Burgers      | Burger Barn         | 48    
+South Indian | Dosa Darbar         | 46    
+Pizza        | Slice Society       | 42    
+Beverages    | Chai Break          | 36    
+Healthy      | Fit Fork            | 30    
+Street Food  | Chaat Gali          | 29    
+Desserts     | Sweet Tooth Studio  | 23    
+
+Q7. Average delivery time overall in minutes (view)
+delivered_orders | avg_minutes | fastest | slowest
+-----------------+-------------+---------+--------
+688              | 43.0        | 22.3    | 72.8   
+
+Q8. Average delivery time per restaurant compared with the overall average (subquery)
+restaurant_name    | deliveries | avg_minutes | vs_overall
+-------------------+------------+-------------+-----------
+Wok This Way       | 46         | 39.3        | -3.7      
+Hyderabad Handi    | 57         | 41.1        | -1.9      
+Patty Point        | 28         | 41.4        | -1.6      
+Dum Biryani House  | 58         | 41.9        | -1.1      
+Dosa Darbar        | 42         | 42.2        | -0.8      
+Green Bowl         | 25         | 42.3        | -0.7      
+Chaat Gali         | 29         | 42.4        | -0.6      
+Roadside Rolls     | 20         | 42.7        | -0.3      
+Juice Junction     | 18         | 42.7        | -0.3      
+Slice Society      | 38         | 42.8        | -0.2      
+Fit Fork           | 28         | 42.9        | -0.1      
+Idli Junction      | 31         | 43.1        | 0.1       
+Sweet Tooth Studio | 22         | 43.6        | 0.6       
+Burger Barn        | 46         | 43.9        | 0.9       
+Crust and Co       | 29         | 44.3        | 1.3       
+... showing 15 of 20 rows
+
+Q9. Average delivery time by customer area (5-table join)
+area_name       | deliveries | avg_minutes
+----------------+------------+------------
+HSR Layout      | 58         | 40.1       
+Whitefield      | 47         | 40.5       
+Electronic City | 71         | 40.8       
+Marathahalli    | 61         | 41.1       
+Jayanagar       | 68         | 42.9       
+Indiranagar     | 74         | 43.1       
+Koramangala     | 96         | 43.3       
+Yelahanka       | 73         | 43.7       
+BTM Layout      | 67         | 44.0       
+Hebbal          | 73         | 48.6       
+
+Q10. Average delivery time by hour of the day (does the rush slow delivery?)
+hour_of_day | deliveries | avg_minutes
+------------+------------+------------
+10          | 14         | 38.1       
+11          | 37         | 39.7       
+12          | 79         | 39.3       
+13          | 75         | 48.4       
+14          | 45         | 39.0       
+15          | 30         | 41.1       
+16          | 30         | 38.4       
+17          | 35         | 42.4       
+18          | 43         | 39.1       
+19          | 67         | 40.2       
+20          | 107        | 49.6       
+21          | 83         | 47.3       
+22          | 35         | 38.2       
+23          | 8          | 36.4       
+
+Q11. Delivery partner leaderboard (JOIN + RANK + DENSE_RANK)
+partner_name   | vehicle_type | deliveries | avg_minutes | volume_rank | speed_rank
+---------------+--------------+------------+-------------+-------------+-----------
+Rekha Mehta    | Bike         | 54         | 41.9        | 1           | 4         
+Rohan Khan     | Bike         | 45         | 42.5        | 2           | 8         
+Tarun Bhat     | Bike         | 44         | 43.3        | 3           | 14        
+Nikhil Rao     | Bike         | 44         | 45.3        | 3           | 16        
+Sana Nair      | Bike         | 42         | 42.3        | 5           | 6         
+Mohammed Singh | Bike         | 42         | 45.9        | 5           | 17        
+Rahul Patel    | Bike         | 40         | 42.4        | 7           | 7         
+Tanvi Gowda    | Scooter      | 38         | 41.3        | 8           | 3         
+Aditya Rao     | Scooter      | 38         | 43.1        | 8           | 13        
+Ayesha Nair    | Scooter      | 37         | 42.9        | 10          | 11        
+
+Q12. Top 10 customers by spend with spending quartile (NTILE)
+full_name       | orders | total_spent | spend_quartile
+----------------+--------+-------------+---------------
+Pranav Menon    | 14     | 11160.0     | 1             
+Pranav Shetty   | 17     | 9645.0      | 1             
+Mohammed Sharma | 16     | 9060.0      | 1             
+Isha Menon      | 10     | 8190.0      | 1             
+Farhan Shetty   | 15     | 8010.0      | 1             
+Tarun Khan      | 13     | 8000.0      | 1             
+Neha Menon      | 14     | 7730.0      | 1             
+Karthik Mehta   | 8      | 6975.0      | 1             
+Diya Sharma     | 13     | 6920.0      | 1             
+Rohan Hegde     | 10     | 6750.0      | 1             
+
+Q13. Daily revenue with running total and 7-day moving average (SUM and AVG window frames)
+order_date | revenue | running_total | moving_avg_7d
+-----------+---------+---------------+--------------
+2026-10-01 | 6460.0  | 6460.0        | 6460.0       
+2026-10-02 | 5360.0  | 11820.0       | 5910.0       
+2026-10-03 | 6630.0  | 18450.0       | 6150.0       
+2026-10-04 | 9685.0  | 28135.0       | 7033.75      
+2026-10-05 | 3855.0  | 31990.0       | 6398.0       
+2026-10-06 | 4335.0  | 36325.0       | 6054.17      
+2026-10-07 | 6120.0  | 42445.0       | 6063.57      
+2026-10-08 | 3865.0  | 46310.0       | 5692.86      
+2026-10-09 | 11290.0 | 57600.0       | 6540.0       
+2026-10-10 | 10685.0 | 68285.0       | 7119.29      
+2026-10-11 | 7975.0  | 76260.0       | 6875.0       
+2026-10-12 | 5785.0  | 82045.0       | 7150.71      
+2026-10-13 | 2560.0  | 84605.0       | 6897.14      
+2026-10-14 | 9915.0  | 94520.0       | 7439.29      
+2026-10-15 | 9690.0  | 104210.0      | 8271.43      
+... showing 15 of 61 rows
+
+Q14. Day-over-day change in orders (LAG)
+order_date | orders | previous_day | change
+-----------+--------+--------------+-------
+2026-10-01 | 11     |              |       
+2026-10-02 | 12     | 11           | 1     
+2026-10-03 | 11     | 12           | -1    
+2026-10-04 | 21     | 11           | 10    
+2026-10-05 | 8      | 21           | -13   
+2026-10-06 | 12     | 8            | 4     
+2026-10-07 | 10     | 12           | -2    
+2026-10-08 | 8      | 10           | -2    
+2026-10-09 | 16     | 8            | 8     
+2026-10-10 | 14     | 16           | -2    
+2026-10-11 | 18     | 14           | 4     
+2026-10-12 | 10     | 18           | -8    
+2026-10-13 | 8      | 10           | -2    
+2026-10-14 | 14     | 8            | 6     
+2026-10-15 | 14     | 14           | 0     
+... showing 15 of 61 rows
+
+Q15. Most ordered dish in every restaurant (ROW_NUMBER with PARTITION BY)
+restaurant_name     | item_name         | units_sold
+--------------------+-------------------+-----------
+Dum Biryani House   | Egg Biryani       | 41        
+Hyderabad Handi     | Egg Biryani       | 35        
+Chai Break          | Masala Chai       | 32        
+Spice Route Kitchen | Butter Naan       | 30        
+Tandoor Tales       | Chicken Tikka     | 28        
+Dosa Darbar         | Filter Coffee     | 28        
+Burger Barn         | Chicken Wings     | 26        
+Wok This Way        | Hot and Sour Soup | 25        
+Slice Society       | Pepperoni Pizza   | 24        
+Noodle Nest         | Schezwan Noodles  | 22        
+Green Bowl          | Sprouts Chaat     | 19        
+Crust and Co        | Choco Lava Cake   | 18        
+Patty Point         | Chocolate Shake   | 17        
+Chaat Gali          | Samosa Plate      | 17        
+Idli Junction       | Idli Vada         | 16        
+... showing 15 of 20 rows
+
+Q16. Cancellation rate per restaurant (conditional aggregation + HAVING)
+restaurant_name   | orders | cancelled | cancel_pct
+------------------+--------+-----------+-----------
+Dum Biryani House | 63     | 5         | 7.9       
+Hyderabad Handi   | 61     | 4         | 6.6       
+
+Q17. Payment method share and money collected (JOIN + window function for percentage)
+method | payments | amount_collected | pct_of_payments
+-------+----------+------------------+----------------
+UPI    | 338      | 188290.0         | 46.6           
+Card   | 170      | 92530.0          | 23.4           
+Cash   | 140      | 73860.0          | 19.3           
+Wallet | 77       | 50710.0          | 10.6           
+
+Q18. Restaurant ratings compared with the overall average rating (JOIN + HAVING + subquery)
+restaurant_name     | reviews | avg_rating | vs_overall
+--------------------+---------+------------+-----------
+Wok This Way        | 22      | 4.05       | 0.19      
+Dum Biryani House   | 37      | 3.92       | 0.06      
+Slice Society       | 22      | 3.91       | 0.05      
+Burger Barn         | 29      | 3.9        | 0.04      
+Hyderabad Handi     | 29      | 3.9        | 0.04      
+Spice Route Kitchen | 22      | 3.86       | 0.01      
+Tandoor Tales       | 23      | 3.78       | -0.07     
+Chai Break          | 20      | 3.55       | -0.31     
+
+Q19. Customers who reorder fastest: average days between orders (LAG in a CTE)
+full_name       | orders | avg_days_between_orders
+----------------+--------+------------------------
+Pranav Shetty   | 17     | 3.0                    
+Pranav Menon    | 14     | 3.4                    
+Mohammed Sharma | 16     | 3.6                    
+Diya Sharma     | 16     | 3.9                    
+Neha Menon      | 15     | 4.0                    
+Farhan Shetty   | 15     | 4.1                    
+Tarun Khan      | 14     | 4.2                    
+Aarav Sharma    | 12     | 4.9                    
+Priya Pillai    | 12     | 4.9                    
+Ananya Gowda    | 12     | 5.1                    
+
+Q20. Cuisine of each customer's very first order (FIRST_VALUE)
+first_cuisine | customers
+--------------+----------
+Burgers       | 25       
+Biryani       | 20       
+North Indian  | 18       
+Chinese       | 14       
+Healthy       | 13       
+Street Food   | 12       
+South Indian  | 12       
+Pizza         | 12       
+Beverages     | 12       
+Desserts      | 5        
+
+Q21. Vegetarian and non-vegetarian share of revenue (JOIN + window percentage)
+food_type      | units | revenue  | pct_of_revenue
+---------------+-------+----------+---------------
+Non-vegetarian | 627   | 167990.0 | 39.3          
+Vegetarian     | 1961  | 259855.0 | 60.7          
+
+Q22. Orders by current status (view)
+status_name | orders
+------------+-------
+Delivered   | 688   
+Cancelled   | 37    
